@@ -3,7 +3,6 @@ using Verse;
 
 namespace ColonyAlert
 {
-    /// <summary>Draws the red screen border during alert status, as solid lines or a glow that fades inwards.</summary>
     public static class AlertBorder
     {
         public const int DefaultWidth = 3;

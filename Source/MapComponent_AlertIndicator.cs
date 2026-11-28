@@ -4,7 +4,7 @@ using Verse;
 
 namespace ColonyAlert
 {
-    /// <summary>Draws the alert indicator on the current map, after thing overlays such as pawn labels so it sits on top of them.</summary>
+    /// <summary>Draws the alert indicator after thing overlays, so it sits on top of pawn labels.</summary>
     public class MapComponent_AlertIndicator : MapComponent
     {
         public MapComponent_AlertIndicator(Map map) : base(map)

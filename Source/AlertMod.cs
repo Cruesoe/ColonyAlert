@@ -48,14 +48,13 @@ namespace ColonyAlert
             listing.CheckboxLabeled(reading, ref Settings.reading);
             listing.CheckboxLabeled(hostility, ref Settings.hostility);
             listing.CheckboxLabeled(animals, ref Settings.animals);
-            // Colony mechanoids need Biotech, so the option is greyed out without it
             CheckboxRow(listing, 0f, mechanoids, ref Settings.mechanoids, !ModsConfig.BiotechActive, mechanoidsBiotech);
             listing.CheckboxLabeled(newArrivals, ref Settings.newArrivals, newArrivalsTip);
 
             listing.NewColumn();
             listing.Label(displayHeader);
             listing.CheckboxLabeled(border, ref Settings.border);
-            // Border options are greyed out while the border is off; pulse applies to the glow only
+            // Pulse applies to the glow only.
             bool noBorder = !Settings.border;
             if (Settings.borderWidth != widthLabelValue)
             {
@@ -100,7 +99,6 @@ namespace ColonyAlert
             listing.End();
         }
 
-        // Checkbox that is greyed out and inert with a tooltip when disabled
         private static void CheckboxRow(Listing_Standard listing, float indent, string? label, ref bool value, bool disabled, string? disabledTip)
         {
             Rect row = listing.GetRect(Text.LineHeight);
@@ -127,7 +125,6 @@ namespace ColonyAlert
             }
         }
 
-        // Labeled slider, indented under the border option; greyed out and inert when disabled
         private static float SliderRow(Listing_Standard listing, string label, float value, float min, float max, float roundTo, bool disabled)
         {
             Rect row = listing.GetRect(SliderRowHeight);

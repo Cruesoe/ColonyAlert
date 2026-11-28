@@ -1,4 +1,4 @@
-# Synthesizes the switching sounds into Sounds\ColonyAlert as 16-bit mono 44.1 kHz WAV: a soft two-blast klaxon for going on alert and a falling two-tone chime for standing down.
+# Writes the alert-on and stand-down sounds to Sounds\ColonyAlert as 16-bit mono 44.1 kHz WAV.
 param(
     [string]$OutDir = (Join-Path $PSScriptRoot '..\Sounds\ColonyAlert')
 )

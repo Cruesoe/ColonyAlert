@@ -8,7 +8,6 @@ using Verse.Sound;
 
 namespace ColonyAlert
 {
-    /// <summary>Holds the current status and each pawn's remembered settings for both statuses, and draws the alert indicator.</summary>
     public class GameComponent_Alert : GameComponent
     {
         // Banner layout matches Textures/ColonyAlert/Banner.png at half size: hazard stripes 24 wide at each end
@@ -163,7 +162,6 @@ namespace ColonyAlert
             Rect banner = new Rect((UI.screenWidth - BannerWidth) / 2f, UI.screenHeight - MainButtonsHeight - BannerHeight - 8f, BannerWidth, BannerHeight);
             GUI.DrawTexture(banner, AlertTextures.Banner);
 
-            // The warning icon pulses slowly between full and 55% opacity
             GUI.color = new Color(1f, 1f, 1f, AlertBorder.Pulse);
             GUI.DrawTexture(new Rect(banner.x + IconInset, banner.y + (BannerHeight - IconSize) / 2f, IconSize, IconSize), AlertTextures.Warning);
             GUI.color = Color.white;
