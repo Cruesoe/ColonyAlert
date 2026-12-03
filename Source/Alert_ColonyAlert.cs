@@ -4,7 +4,7 @@ using Verse;
 
 namespace ColonyAlert
 {
-    /// <summary>Permanent entry in the alerts list while alert status is on, when the indicator is set to notification.</summary>
+    /// <summary>Alerts list entry shown during alert status when the indicator is set to notification.</summary>
     public class Alert_ColonyAlert : Alert
     {
         // Explanation text, rebuilt only when the toggle key changes

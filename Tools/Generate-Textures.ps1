@@ -1,4 +1,4 @@
-# Draws the alert banner background and warning icon into Textures\ColonyAlert, in the preview's red, at twice their on-screen size.
+# Draws the alert banner and warning icon into Textures\ColonyAlert at twice their on-screen size.
 param(
     [string]$OutDir = (Join-Path $PSScriptRoot '..\Textures\ColonyAlert'),
     [int]$Red = 214,

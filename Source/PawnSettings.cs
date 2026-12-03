@@ -7,7 +7,7 @@ using Verse;
 
 namespace ColonyAlert
 {
-    /// <summary>One pawn's remembered settings for one status. Policies and areas are stored by ID so deleted ones are skipped on restore.</summary>
+    /// <summary>Policies and areas are stored by ID so deleted ones are skipped on restore.</summary>
     public class PawnSettings : IExposable
     {
         // GetPriority reports 3 for every enabled work type when manual priorities are off, so read the stored values directly
@@ -32,7 +32,6 @@ namespace ColonyAlert
             return pawn.RaceProps.Humanlike || (pawn.RaceProps.Animal && AlertMod.Settings.animals) || (pawn.RaceProps.IsMechanoid && AlertMod.Settings.mechanoids);
         }
 
-        // Colonists, animals and mechanoids each have their own allowed-area setting
         private static bool AreasSwitched(Pawn pawn)
         {
             AlertSettings s = AlertMod.Settings;
@@ -193,7 +192,6 @@ namespace ColonyAlert
                 }
             }
 
-            // Pawns incapable of violence can't be set to attack
             if (s.hostility && hasHostility && pawn.playerSettings != null && pawn.playerSettings.UsesConfigurableHostilityResponse
                 && (hostility != HostilityResponseMode.Attack || !pawn.WorkTagIsDisabled(WorkTags.Violent)))
             {
