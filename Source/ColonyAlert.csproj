@@ -7,4 +7,9 @@
     <UnityModules>CoreModule;IMGUIModule;TextRenderingModule</UnityModules>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="UIRethemed\**" />
+    <None Remove="UIRethemed\**" />
+  </ItemGroup>
+
 </Project>

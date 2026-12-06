@@ -1,0 +1,8 @@
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\ColonyAlertUIRethemed.csproj.AssemblyReference.cache
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\ColonyAlertUIRethemed.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\ColonyAlertUIRethemed.csproj.CoreCompileInputs.cache
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\bin\Release\net10.0\ColonyAlertUIRethemed.deps.json
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\bin\Release\net10.0\ColonyAlertUIRethemed.dll
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\ColonyAlertUIRethemed.dll
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\refint\ColonyAlertUIRethemed.dll
+C:\Users\crues\source\repos\RimWorld\ColonyAlert\Source\UIRethemed\obj\Release\net10.0\ref\ColonyAlertUIRethemed.dll

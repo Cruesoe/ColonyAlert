@@ -18,6 +18,11 @@
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>LazyFridayStudio.UIRethemed.Core</li>
+    <li>LazyFridayStudio.UIRethemed.Work</li>
+    <li>LazyFridayStudio.UIRethemed.Schedule</li>
+    <li>LazyFridayStudio.UIRethemed.Assign</li>
+    <li>LazyFridayStudio.UIRethemed.Animals</li>
   </loadAfter>
   <description>One key switches your colony between normal and alert status.
 
