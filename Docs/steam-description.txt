@@ -30,14 +30,3 @@ Colony Alert is manual, and it always will be. It never switches on by itself wh
 Safe to add to an existing save. Stand down from alert before removing the mod, or your colonists keep their alert settings.
 
 Better Pawn Control is for many named presets, while Colony Alert is one key and two statuses with nothing to set up. You can use both, but not for the same settings, or they overwrite each other: turn the overlapping ones off in either mod.
-
-[h2]A note on AI[/h2]
-I have used AI in the development of my mods.
-
-I've spent 30 years of my adult life working in IT. I'm even part of an AI team. AI is here to stay, and it's a tool: used correctly, it makes development more streamlined. It doesn't replace human oversight, and it should not be used by those who don't understand its output.
-
-I understand the concerns some people have about AI, and I agree with many of them. AI should not be used for art. It should not be used to take people's jobs, or as an alternative to paying workers.
-
-I use it to streamline my development process: to analyze errors, to collect comments from Steam, Reddit and Discord, and to organize them into to-do lists. In short, it does what I can do, but quicker. Used correctly, it can greatly enhance the whole development process and life cycle.
-
-Ultimately, I make mods for myself, things I want. If you want them too, great.
