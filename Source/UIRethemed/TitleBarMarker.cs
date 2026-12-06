@@ -11,12 +11,20 @@ using Verse;
 
 namespace ColonyAlertUIRethemed;
 
-// Shows the tab marker as a warning on the title bars of UI Rethemed - Work, Schedule, Assign and Animals, which draw their own footer.
+// Shows the tab marker next to the title on UI Rethemed - Work, Schedule, Assign and Animals, which draw their own footer.
 [StaticConstructorOnStartup]
 public static class TitleBarMarker
 {
     private const float ButtonSize = 24f;
     private const float Gap = 4f;
+    private const float TitleGap = 12f;
+    private const float IconSize = 14f;
+    private const float IconGap = 6f;
+    private const float PadLeft = 8f;
+    private const float PadRight = 10f;
+
+    // Session lifetime: the label is translated once
+    private static float labelWidth;
 
     private static readonly Texture2D Icon = CoreWidgets.Icon("warning");
     private static readonly AccessTools.FieldRef<MainTabWindow_PawnTable, PawnTable> TableField = AccessTools.FieldRefAccess<MainTabWindow_PawnTable, PawnTable>("table");
@@ -94,7 +102,7 @@ public static class TitleBarMarker
     {
         Type? type = drawing;
         drawing = null;
-        if (failed || type == null || __result.width < ButtonSize + Gap)
+        if (failed || type == null || __result.width < TitleGap + ButtonSize + Gap)
         {
             return;
         }
@@ -105,8 +113,19 @@ public static class TitleBarMarker
             {
                 return;
             }
-            Draw(new Rect(__result.xMax - ButtonSize, Mathf.Round(__result.center.y - ButtonSize / 2f), ButtonSize, ButtonSize));
-            __result.width -= ButtonSize + Gap;
+            if (labelWidth == 0f)
+            {
+                labelWidth = CoreWidgets.Width(TabMarker.Label);
+            }
+            float width = PadLeft + IconSize + IconGap + labelWidth + PadRight;
+            bool withLabel = __result.width >= TitleGap + width + Gap;
+            if (!withLabel)
+            {
+                width = ButtonSize;
+            }
+            Rect pill = new Rect(__result.x + TitleGap, Mathf.Round(__result.center.y - ButtonSize / 2f), width, ButtonSize);
+            Draw(pill, withLabel);
+            __result.xMin = pill.xMax + Gap;
         }
         catch (Exception ex)
         {
@@ -130,12 +149,22 @@ public static class TitleBarMarker
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void Draw(Rect rect)
+    private static void Draw(Rect rect, bool withLabel)
     {
-        Rounded.Fill(rect, Theme.BGLight);
+        Rounded.Fill(rect, Theme.BGRed);
+        Rounded.Border(rect, Theme.WarningHard);
         GUI.color = Theme.WarningHard;
-        CoreWidgets.CenteredIcon(rect, Icon, 14f);
-        GUI.color = Color.white;
+        if (withLabel)
+        {
+            CoreWidgets.CenteredIcon(new Rect(rect.x + PadLeft, rect.y, IconSize, rect.height), Icon, IconSize);
+            GUI.color = Color.white;
+            Theme.Label(new Rect(rect.x + PadLeft + IconSize + IconGap, rect.y, labelWidth + 2f, rect.height), TabMarker.Label, TextAnchor.MiddleLeft, Theme.TextBright);
+        }
+        else
+        {
+            CoreWidgets.CenteredIcon(rect, Icon, IconSize);
+            GUI.color = Color.white;
+        }
         CoreWidgets.Tip(rect, TabMarker.Label);
     }
 }
