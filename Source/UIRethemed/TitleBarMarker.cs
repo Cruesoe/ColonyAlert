@@ -23,7 +23,7 @@ public static class TitleBarMarker
     private const float PadLeft = 8f;
     private const float PadRight = 10f;
 
-    // Session lifetime: the label is translated once
+    // Session lifetime: measured once
     private static float labelWidth;
 
     private static readonly Texture2D Icon = CoreWidgets.Icon("warning");
