@@ -38,27 +38,33 @@ namespace ColonyAlert
             Hostility = 512
         }
 
-        public static void Draw(Rect rect, PawnTableDef? table)
+        public static string Label => label ??= "ColonyAlert_TabMarker".Translate();
+
+        public static bool Shows(PawnTableDef? table)
         {
-            if (table == null || Event.current.type != EventType.Repaint || !AlertMod.Settings.tabMarker || Current.Game?.GetComponent<GameComponent_Alert>()?.Active != true)
+            if (table == null || !AlertMod.Settings.tabMarker || Current.Game?.GetComponent<GameComponent_Alert>()?.Active != true)
             {
-                return;
+                return false;
             }
             if (!KindsByTable.TryGetValue(table, out Kinds kinds))
             {
                 kinds = KindsOf(table);
                 KindsByTable[table] = kinds;
             }
-            if (!AnySwitched(kinds))
+            return AnySwitched(kinds);
+        }
+
+        public static void Draw(Rect rect, PawnTableDef? table)
+        {
+            if (Event.current.type != EventType.Repaint || !Shows(table))
             {
                 return;
             }
 
-            if (label == null)
+            if (labelWidth == 0f)
             {
-                label = "ColonyAlert_TabMarker".Translate();
                 Text.Font = GameFont.Small;
-                labelWidth = Text.CalcSize(label).x;
+                labelWidth = Text.CalcSize(Label).x;
             }
 
             // Sits in the empty space every pawn table tab leaves below the table
@@ -67,7 +73,7 @@ namespace ColonyAlert
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = MarkerRed;
-            Widgets.Label(new Rect(rect.x + IconSize + Gap, y, labelWidth + 2f, MarkerHeight), label);
+            Widgets.Label(new Rect(rect.x + IconSize + Gap, y, labelWidth + 2f, MarkerHeight), Label);
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
         }
