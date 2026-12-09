@@ -6,15 +6,13 @@ namespace ColonyAlert
     public class AlertMod : Mod
     {
         public static AlertSettings Settings = null!;
+        public static AlertMod Instance = null!;
+        // Set by the UI Rethemed add-on; cleared for the session if it throws
+        public static System.Action<Rect>? ThemedPage;
 
         private const float SubIndent = 24f;
         private const float SliderRowHeight = 30f;
         private const float SliderLabelPct = 0.45f;
-
-        // Settings page text, translated on first draw and kept for the session
-        private static string? switchHeader, areas, schedules, work, apparel, food, drugs, reading, hostility, animals, mechanoids, mechanoidsBiotech,
-            newArrivals, newArrivalsTip, displayHeader, border, borderStyle, borderSolid, borderGlow, borderPulse, borderNeedsBorder, borderPulseNeedsGlow,
-            indicator, indicatorBanner, indicatorNotification, indicatorOff, tabMarker, tabMarkerTip, sound, message;
 
         // Slider labels, rebuilt only when their value changes
         private static string widthLabel = "", opacityLabel = "";
@@ -24,36 +22,52 @@ namespace ColonyAlert
         public AlertMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<AlertSettings>();
+            Instance = this;
+        }
+
+        private static void DrawThemed(Rect inRect)
+        {
+            try
+            {
+                ThemedPage!(inRect);
+            }
+            catch (System.Exception ex)
+            {
+                ThemedPage = null;
+                Log.Error("[Colony Alert] The UI Rethemed settings page failed and the vanilla page is used for this session: " + ex);
+            }
         }
 
         public override string SettingsCategory() => "Colony Alert";
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            if (switchHeader == null)
+            SettingsText.Load();
+            if (ThemedPage != null)
             {
-                TranslateLabels();
+                DrawThemed(inRect);
+                return;
             }
             Listing_Standard listing = new Listing_Standard();
             listing.ColumnWidth = (inRect.width - Listing.ColumnSpacing) / 2f;
             listing.Begin(inRect);
 
-            listing.Label(switchHeader);
-            listing.CheckboxLabeled(areas, ref Settings.areas);
-            listing.CheckboxLabeled(schedules, ref Settings.schedules);
-            listing.CheckboxLabeled(work, ref Settings.work);
-            listing.CheckboxLabeled(apparel, ref Settings.apparel);
-            listing.CheckboxLabeled(food, ref Settings.food);
-            listing.CheckboxLabeled(drugs, ref Settings.drugs);
-            listing.CheckboxLabeled(reading, ref Settings.reading);
-            listing.CheckboxLabeled(hostility, ref Settings.hostility);
-            listing.CheckboxLabeled(animals, ref Settings.animals);
-            CheckboxRow(listing, 0f, mechanoids, ref Settings.mechanoids, !ModsConfig.BiotechActive, mechanoidsBiotech);
-            listing.CheckboxLabeled(newArrivals, ref Settings.newArrivals, newArrivalsTip);
+            listing.Label(SettingsText.switchHeader);
+            listing.CheckboxLabeled(SettingsText.areas, ref Settings.areas);
+            listing.CheckboxLabeled(SettingsText.schedules, ref Settings.schedules);
+            listing.CheckboxLabeled(SettingsText.work, ref Settings.work);
+            listing.CheckboxLabeled(SettingsText.apparel, ref Settings.apparel);
+            listing.CheckboxLabeled(SettingsText.food, ref Settings.food);
+            listing.CheckboxLabeled(SettingsText.drugs, ref Settings.drugs);
+            listing.CheckboxLabeled(SettingsText.reading, ref Settings.reading);
+            listing.CheckboxLabeled(SettingsText.hostility, ref Settings.hostility);
+            listing.CheckboxLabeled(SettingsText.animals, ref Settings.animals);
+            CheckboxRow(listing, 0f, SettingsText.mechanoids, ref Settings.mechanoids, !ModsConfig.BiotechActive, SettingsText.mechanoidsBiotech);
+            listing.CheckboxLabeled(SettingsText.newArrivals, ref Settings.newArrivals, SettingsText.newArrivalsTip);
 
             listing.NewColumn();
-            listing.Label(displayHeader);
-            listing.CheckboxLabeled(border, ref Settings.border);
+            listing.Label(SettingsText.displayHeader);
+            listing.CheckboxLabeled(SettingsText.border, ref Settings.border);
             // Pulse applies to the glow only.
             bool noBorder = !Settings.border;
             if (Settings.borderWidth != widthLabelValue)
@@ -68,34 +82,34 @@ namespace ColonyAlert
                 opacityLabel = "ColonyAlert_SettingBorderOpacity".Translate(opacityLabelValue.ToStringPercent());
             }
             Settings.borderOpacity = SliderRow(listing, opacityLabel, Settings.borderOpacity, AlertBorder.MinOpacity, 1f, 0.05f, noBorder);
-            LabelRow(listing, borderStyle, noBorder);
-            if (listing.RadioButton(borderSolid, Settings.borderStyle == BorderStyle.Solid, SubIndent * 2f, noBorder ? borderNeedsBorder : null, null, noBorder))
+            LabelRow(listing, SettingsText.borderStyle, noBorder);
+            if (listing.RadioButton(SettingsText.borderSolid, Settings.borderStyle == BorderStyle.Solid, SubIndent * 2f, noBorder ? SettingsText.borderNeedsBorder : null, null, noBorder))
             {
                 Settings.borderStyle = BorderStyle.Solid;
             }
-            if (listing.RadioButton(borderGlow, Settings.borderStyle == BorderStyle.Glow, SubIndent * 2f, noBorder ? borderNeedsBorder : null, null, noBorder))
+            if (listing.RadioButton(SettingsText.borderGlow, Settings.borderStyle == BorderStyle.Glow, SubIndent * 2f, noBorder ? SettingsText.borderNeedsBorder : null, null, noBorder))
             {
                 Settings.borderStyle = BorderStyle.Glow;
             }
-            CheckboxRow(listing, SubIndent, borderPulse, ref Settings.borderPulse, noBorder || Settings.borderStyle != BorderStyle.Glow, noBorder ? borderNeedsBorder : borderPulseNeedsGlow);
+            CheckboxRow(listing, SubIndent, SettingsText.borderPulse, ref Settings.borderPulse, noBorder || Settings.borderStyle != BorderStyle.Glow, noBorder ? SettingsText.borderNeedsBorder : SettingsText.borderPulseNeedsGlow);
 
             listing.Gap();
-            listing.Label(indicator);
-            if (listing.RadioButton(indicatorBanner, Settings.indicator == IndicatorStyle.Banner, SubIndent))
+            listing.Label(SettingsText.indicator);
+            if (listing.RadioButton(SettingsText.indicatorBanner, Settings.indicator == IndicatorStyle.Banner, SubIndent))
             {
                 Settings.indicator = IndicatorStyle.Banner;
             }
-            if (listing.RadioButton(indicatorNotification, Settings.indicator == IndicatorStyle.Notification, SubIndent))
+            if (listing.RadioButton(SettingsText.indicatorNotification, Settings.indicator == IndicatorStyle.Notification, SubIndent))
             {
                 Settings.indicator = IndicatorStyle.Notification;
             }
-            if (listing.RadioButton(indicatorOff, Settings.indicator == IndicatorStyle.Off, SubIndent))
+            if (listing.RadioButton(SettingsText.indicatorOff, Settings.indicator == IndicatorStyle.Off, SubIndent))
             {
                 Settings.indicator = IndicatorStyle.Off;
             }
-            listing.CheckboxLabeled(tabMarker, ref Settings.tabMarker, tabMarkerTip);
-            listing.CheckboxLabeled(sound, ref Settings.sound);
-            listing.CheckboxLabeled(message, ref Settings.message);
+            listing.CheckboxLabeled(SettingsText.tabMarker, ref Settings.tabMarker, SettingsText.tabMarkerTip);
+            listing.CheckboxLabeled(SettingsText.sound, ref Settings.sound);
+            listing.CheckboxLabeled(SettingsText.message, ref Settings.message);
             listing.End();
         }
 
@@ -121,7 +135,7 @@ namespace ColonyAlert
             GUI.color = Color.white;
             if (disabled)
             {
-                TooltipHandler.TipRegion(row, borderNeedsBorder);
+                TooltipHandler.TipRegion(row, SettingsText.borderNeedsBorder);
             }
         }
 
@@ -138,44 +152,10 @@ namespace ColonyAlert
             GUI.color = Color.white;
             if (disabled)
             {
-                TooltipHandler.TipRegion(row, borderNeedsBorder);
+                TooltipHandler.TipRegion(row, SettingsText.borderNeedsBorder);
                 return value;
             }
             return result;
-        }
-
-        private static void TranslateLabels()
-        {
-            switchHeader = "ColonyAlert_SettingsSwitch".Translate();
-            areas = "ColonyAlert_SettingAreas".Translate();
-            schedules = "ColonyAlert_SettingSchedules".Translate();
-            work = "ColonyAlert_SettingWork".Translate();
-            apparel = "ColonyAlert_SettingApparel".Translate();
-            food = "ColonyAlert_SettingFood".Translate();
-            drugs = "ColonyAlert_SettingDrugs".Translate();
-            reading = "ColonyAlert_SettingReading".Translate();
-            hostility = "ColonyAlert_SettingHostility".Translate();
-            animals = "ColonyAlert_SettingAnimals".Translate();
-            mechanoids = "ColonyAlert_SettingMechanoids".Translate();
-            mechanoidsBiotech = "ColonyAlert_SettingMechanoidsBiotech".Translate();
-            newArrivals = "ColonyAlert_SettingNewArrivals".Translate();
-            newArrivalsTip = "ColonyAlert_SettingNewArrivalsTip".Translate();
-            displayHeader = "ColonyAlert_SettingsDisplay".Translate();
-            border = "ColonyAlert_SettingBorder".Translate();
-            borderStyle = "ColonyAlert_SettingBorderStyle".Translate();
-            borderSolid = "ColonyAlert_SettingBorderStyleSolid".Translate();
-            borderGlow = "ColonyAlert_SettingBorderStyleGlow".Translate();
-            borderPulse = "ColonyAlert_SettingBorderPulse".Translate();
-            borderNeedsBorder = "ColonyAlert_SettingBorderNeedsBorder".Translate();
-            borderPulseNeedsGlow = "ColonyAlert_SettingBorderPulseNeedsGlow".Translate();
-            indicator = "ColonyAlert_SettingIndicator".Translate();
-            indicatorBanner = "ColonyAlert_SettingIndicatorBanner".Translate();
-            indicatorNotification = "ColonyAlert_SettingIndicatorNotification".Translate();
-            indicatorOff = "ColonyAlert_SettingIndicatorOff".Translate();
-            tabMarker = "ColonyAlert_SettingTabMarker".Translate();
-            tabMarkerTip = "ColonyAlert_SettingTabMarkerTip".Translate();
-            sound = "ColonyAlert_SettingSound".Translate();
-            message = "ColonyAlert_SettingMessage".Translate();
         }
     }
 }

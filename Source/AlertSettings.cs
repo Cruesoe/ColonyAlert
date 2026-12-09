@@ -25,6 +25,32 @@ namespace ColonyAlert
         public bool sound = true;
         public bool message = true;
 
+        public bool SwitchesAreDefault => areas && schedules && work && apparel && food && drugs && reading && hostility && animals && mechanoids && newArrivals;
+
+        public bool BorderIsDefault => border && borderWidth == AlertBorder.DefaultWidth && borderOpacity == AlertBorder.DefaultOpacity && borderStyle == BorderStyle.Solid && borderPulse;
+
+        public bool IndicatorIsDefault => indicator == IndicatorStyle.Banner && tabMarker && sound && message;
+
+        public void ResetSwitches()
+        {
+            areas = schedules = work = apparel = food = drugs = reading = hostility = animals = mechanoids = newArrivals = true;
+        }
+
+        public void ResetBorder()
+        {
+            border = true;
+            borderWidth = AlertBorder.DefaultWidth;
+            borderOpacity = AlertBorder.DefaultOpacity;
+            borderStyle = BorderStyle.Solid;
+            borderPulse = true;
+        }
+
+        public void ResetIndicator()
+        {
+            indicator = IndicatorStyle.Banner;
+            tabMarker = sound = message = true;
+        }
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref areas, "areas", true);
