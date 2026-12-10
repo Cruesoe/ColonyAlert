@@ -38,6 +38,18 @@
   <ColonyAlert_SettingTabMarker>Mark tabs that show alert settings</ColonyAlert_SettingTabMarker>
   <ColonyAlert_SettingTabMarkerTip>During alert, the Work, Schedule, Assign, Animals and Mechs tabs show a warning below the table (next to the tab's title when UI Rethemed draws the tab) when they hold settings that switch with alert status.</ColonyAlert_SettingTabMarkerTip>
   <ColonyAlert_TabMarker>Alert status: these are the alert settings</ColonyAlert_TabMarker>
+  <ColonyAlert_SettingsSwitchTitle>Switch with alert status</ColonyAlert_SettingsSwitchTitle>
+  <ColonyAlert_SettingsBorderTitle>Screen border</ColonyAlert_SettingsBorderTitle>
+  <ColonyAlert_SettingsIndicatorTitle>Alert indicator</ColonyAlert_SettingsIndicatorTitle>
+  <ColonyAlert_SettingBorderStyleName>Style</ColonyAlert_SettingBorderStyleName>
+  <ColonyAlert_SettingBorderWidthName>Width</ColonyAlert_SettingBorderWidthName>
+  <ColonyAlert_SettingBorderOpacityName>Opacity</ColonyAlert_SettingBorderOpacityName>
+  <ColonyAlert_SettingPixels>{0} px</ColonyAlert_SettingPixels>
+  <ColonyAlert_SettingsAllOn>All on</ColonyAlert_SettingsAllOn>
+  <ColonyAlert_SettingsChanged>Changed</ColonyAlert_SettingsChanged>
+  <ColonyAlert_SettingsReset>Reset to defaults</ColonyAlert_SettingsReset>
+  <ColonyAlert_SettingsResetTip>Puts this card's settings back to their defaults.</ColonyAlert_SettingsResetTip>
+  <ColonyAlert_SettingsResetNothing>These settings are already at their defaults.</ColonyAlert_SettingsResetNothing>
   <ColonyAlert_SettingSound>Play a sound when switching</ColonyAlert_SettingSound>
   <ColonyAlert_SettingMessage>Show a message when switching</ColonyAlert_SettingMessage>
 </LanguageData>
