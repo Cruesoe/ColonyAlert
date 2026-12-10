@@ -14,6 +14,7 @@ public static class CoreSettingsPage
     private const string BorderKey = "Border";
     private const string IndicatorKey = "Indicator";
     private const float Gap = 12f;
+    private const float Inert = 0.35f;
 
     private static readonly Texture2D SwitchTex = CoreWidgets.Icon("arrows-left-right");
     private static readonly Texture2D BorderTex = CoreWidgets.Icon("frame-corners");
@@ -42,9 +43,7 @@ public static class CoreSettingsPage
     private static float leftHeight;
     private static Vector2 rightScroll;
     private static float rightHeight;
-    // Rebuilt only when the shown value changes
-    private static string pixelsText = "";
-    private static int pixelsValue = -1;
+    private static readonly string?[] pixelsText = new string?[AlertBorder.MaxWidth + 1];
 
     private static AlertSettings Settings => AlertMod.Settings;
 
@@ -76,7 +75,7 @@ public static class CoreSettingsPage
     {
         string borderSummary = !Settings.border ? SettingsText.indicatorOff : Settings.borderStyle == BorderStyle.Glow ? SettingsText.borderGlow : SettingsText.borderSolid;
         y = cards.Card(y, width, BorderKey, BorderTex, SettingsText.borderTitle, borderSummary, borderCard);
-        return cards.Card(y + 8f, width, IndicatorKey, IndicatorTex, SettingsText.indicatorTitle, IndicatorName(Settings.indicator), indicatorCard);
+        return cards.Card(y + SettingsCards.CardGap, width, IndicatorKey, IndicatorTex, SettingsText.indicatorTitle, IndicatorName(Settings.indicator), indicatorCard);
     }
 
     private static void SwitchCard(Listing_Standard listing)
@@ -103,21 +102,57 @@ public static class CoreSettingsPage
         listing.ColumnWidth -= 2f;
         AlertSettings settings = Settings;
         SettingsCards.Tick(listing, BorderTex, Theme.TextDim, SettingsText.border, ref settings.border, "", true);
-        if (settings.border)
+        bool on = settings.border;
+        bool glow = settings.borderStyle == BorderStyle.Glow;
+        string style = glow ? SettingsText.borderGlow : SettingsText.borderSolid;
+        if (on)
         {
             cards.Slider(listing, SettingsText.borderWidthName, "", settings.borderWidth, AlertBorder.MinWidth, AlertBorder.MaxWidth, 1f, pixels, AlertBorder.DefaultWidth, setWidth);
             cards.Slider(listing, SettingsText.borderOpacityName, "", settings.borderOpacity, AlertBorder.MinOpacity, 1f, 0.05f, percent, AlertBorder.DefaultOpacity, setOpacity);
             Rect line = listing.GetRect(SettingsCards.LineHeight);
             listing.Gap(2f);
-            cards.Dropdown(line, SettingsText.borderStyleName, settings.borderStyle == BorderStyle.Glow ? SettingsText.borderGlow : SettingsText.borderSolid, BorderTex, "", styleChoices);
-            bool glow = settings.borderStyle == BorderStyle.Glow;
-            SettingsCards.Tick(listing, null, Theme.TextDim, SettingsText.borderPulse, ref settings.borderPulse, glow ? "" : SettingsText.borderPulseNeedsGlow, glow);
+            cards.Dropdown(line, SettingsText.borderStyleName, style, BorderTex, "", styleChoices);
         }
         else
         {
-            SettingsCards.Hint(listing, SettingsText.borderNeedsBorder);
+            InertSlider(listing, SettingsText.borderWidthName, settings.borderWidth, AlertBorder.MinWidth, AlertBorder.MaxWidth, pixels);
+            InertSlider(listing, SettingsText.borderOpacityName, settings.borderOpacity, AlertBorder.MinOpacity, 1f, percent);
+            InertDropdown(listing, SettingsText.borderStyleName, style);
         }
+        SettingsCards.Tick(listing, null, Theme.TextDim, SettingsText.borderPulse, ref settings.borderPulse, !on ? SettingsText.borderNeedsBorder : glow ? "" : SettingsText.borderPulseNeedsGlow, on && glow);
         if (SettingsCards.ResetButton(listing, SettingsText.reset, !settings.BorderIsDefault, SettingsText.resetTip, SettingsText.resetNothing)) settings.ResetBorder();
+    }
+
+    // Drawn faded; the slider's result is discarded
+    private static void InertSlider(Listing_Standard listing, string name, float value, float min, float max, Func<float, string> text)
+    {
+        float top = listing.CurHeight;
+        float opacity = Theme.Opacity;
+        Rect reset;
+        Theme.Opacity = opacity * Inert;
+        GUI.color = Faces.Fade(Color.white, Inert);
+        try
+        {
+            SettingsCards.SliderLine(listing, name, "", value, min, max, 0f, text, out reset);
+        }
+        finally
+        {
+            GUI.color = Color.white;
+            Theme.Opacity = opacity;
+        }
+        CoreWidgets.IconButton(reset, CoreWidgets.ResetTex, null, null, false, null, false, 14f);
+        CoreWidgets.Tip(new Rect(reset.xMax - listing.ColumnWidth, top, listing.ColumnWidth, SettingsCards.LineHeight), name, SettingsText.borderNeedsBorder);
+    }
+
+    private static void InertDropdown(Listing_Standard listing, string name, string current)
+    {
+        Rect line = listing.GetRect(SettingsCards.LineHeight);
+        listing.Gap(2f);
+        Theme.Label(SettingsCards.NameOf(line), name, TextAnchor.MiddleLeft, Faces.Fade(Theme.TextBright, Inert));
+        Rect control = SettingsCards.ControlOf(line);
+        CoreWidgets.Button(control, current, BorderTex, null, false);
+        CoreWidgets.DrawIcon(new Rect(control.xMax - 20f, Mathf.Round(control.center.y - 6f), 12f, 12f), CoreWidgets.ExpandedTex, Faces.Fade(Theme.TextDim, Inert));
+        CoreWidgets.Tip(line, name, SettingsText.borderNeedsBorder);
     }
 
     private static void IndicatorCard(Listing_Standard listing)
@@ -142,13 +177,8 @@ public static class CoreSettingsPage
 
     private static string Pixels(float value)
     {
-        int shown = Mathf.RoundToInt(value);
-        if (shown != pixelsValue)
-        {
-            pixelsValue = shown;
-            pixelsText = "ColonyAlert_SettingPixels".Translate(shown);
-        }
-        return pixelsText;
+        int shown = Mathf.Clamp(Mathf.RoundToInt(value), 0, AlertBorder.MaxWidth);
+        return pixelsText[shown] ??= "ColonyAlert_SettingPixels".Translate(shown);
     }
 
     private static List<ChoiceSection> StyleChoices()
